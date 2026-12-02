@@ -1,0 +1,27 @@
+<Application x:Class="SportApp.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="HeaderBrush" Color="#E77E83" />
+        <SolidColorBrush x:Key="ActionBrush" Color="#078B08" />
+        <SolidColorBrush x:Key="PageBrush" Color="#FFFFFF" />
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource ActionBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Padding" Value="14,7" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="7,5" />
+            <Setter Property="Margin" Value="4" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="Margin" Value="4" />
+        </Style>
+    </Application.Resources>
+</Application>

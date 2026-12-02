@@ -1,0 +1,26 @@
+<Page x:Class="SportApp.Pages.AddEditPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="White" Title="Игрок">
+    <Grid Margin="35">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="310" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock x:Name="PageTitle" Text="Данные игрока" FontSize="22" FontWeight="SemiBold" Margin="4,4,4,16" />
+
+            <TextBlock Text="ФИО" />
+            <TextBox x:Name="NameBox" />
+            <TextBlock Text="Возраст" />
+            <TextBox x:Name="AgeBox" />
+            <TextBlock Text="Позиция" />
+            <TextBox x:Name="PositionBox" />
+            <TextBlock Text="Команда" />
+            <ComboBox x:Name="TeamBox" DisplayMemberPath="Name" />
+
+            <Image x:Name="PlayerPhoto" Width="170" Height="145" Stretch="UniformToFill" Margin="8" />
+            <Button Content="Выбрать фото" Click="ChoosePhotoButton_OnClick" />
+            <Button Content="Сохранить" Click="SaveButton_OnClick" />
+        </StackPanel>
+    </Grid>
+</Page>

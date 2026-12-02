@@ -1,0 +1,27 @@
+<Page x:Class="SportApp.Pages.ReportPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="White" Title="Отчет">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,12">
+            <TextBlock Text="Выбор команды" VerticalAlignment="Center" />
+            <ComboBox x:Name="TeamBox" Width="200" DisplayMemberPath="Name" SelectionChanged="TeamBox_OnSelectionChanged" />
+        </StackPanel>
+
+        <DataGrid x:Name="ReportGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Игрок" Binding="{Binding Name}" Width="2*" />
+                <DataGridTextColumn Header="Возраст" Binding="{Binding Age}" Width="100" />
+                <DataGridTextColumn Header="Позиция" Binding="{Binding Position}" Width="*" />
+                <DataGridTextColumn Header="Команда" Binding="{Binding TeamName}" Width="*" />
+                <DataGridTextColumn Header="Отклонение" Binding="{Binding DevAvg, StringFormat=F2}" Width="140" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Grid.Row="2" Content="Excel" Width="155" Margin="5,14" HorizontalAlignment="Center" Click="ExcelButton_OnClick" />
+    </Grid>
+</Page>
+
