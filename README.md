@@ -10,7 +10,7 @@
 
 При запуске приложение использует SQLite. База хранится в %LOCALAPPDATA%\SportApp\Demo\Sport.db. Если файла нет, приложение создаёт его и добавляет учебные данные.
 
-Для запуска из Visual Studio откройте [решение SportApp](wpf/SportApp.slnx).
+Для сборки требуется .NET 9 SDK. Для запуска из Visual Studio откройте [решение SportApp](wpf/SportApp.slnx).
 
 ## Учебная база магазина SQLite
 
