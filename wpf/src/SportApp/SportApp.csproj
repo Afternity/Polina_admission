@@ -17,9 +17,6 @@
     <PackageReference Include="ClosedXML" Version="0.105.1" />
   </ItemGroup>
   <ItemGroup>
-    <None Update="start_demo.cmd" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Images\logo.png;Images\app.ico" />
     <Content Include="Images\noPhoto.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
