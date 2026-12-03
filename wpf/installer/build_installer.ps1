@@ -6,7 +6,7 @@ if (-not (Test-Path -LiteralPath $compiler -PathType Leaf)) {
 }
 
 $project = Join-Path $root 'src\SportApp\SportApp.csproj'
-$output = Join-Path $root 'publish\app'
+$output = Join-Path $root 'publish'
 dotnet publish $project -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o $output
 if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed' }
 
