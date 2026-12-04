@@ -1,7 +1,7 @@
 <Window x:Class="SportApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Icon="Images/app.ico" Title="SportApp" Height="650" Width="1100" MinHeight="520" MinWidth="850" WindowStartupLocation="CenterScreen" Background="White">
+        Icon="Images/app.ico" Title="SportApp" Height="650" Width="1100" MinHeight="520" MinWidth="850" WindowStartupLocation="CenterScreen" Background="{StaticResource PageBrush}" Foreground="{StaticResource TextBrush}">
     <DockPanel>
         <Grid DockPanel.Dock="Top" Height="62" Background="{StaticResource HeaderBrush}">
             <Grid.ColumnDefinitions>
