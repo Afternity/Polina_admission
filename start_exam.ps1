@@ -17,7 +17,9 @@ function Find-SqlServer {
         $instances = @('.', '.\SQLEXPRESS') + @($registered.Property | Where-Object { $_ -ne 'MSSQLSERVER' } | ForEach-Object { ".\$_" })
     }
 
-    foreach ($instance in ($instances | Select-Object -Unique)) {
+    foreach ($candidate in ($instances | Select-Object -Unique)) {
+        # Windows PowerShell 5.1 can wrap pipeline values in PSObject.
+        $instance = $candidate.ToString()
         $builder = New-Object System.Data.SqlClient.SqlConnectionStringBuilder
         $builder['Data Source'] = $instance
         $builder['Initial Catalog'] = 'master'
