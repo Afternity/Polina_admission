@@ -25,9 +25,9 @@ public partial class MainPage : Page
         }
         catch (Exception ex)
         {
-            StatusText.Text = "Не удалось открыть базу SQL Server";
+            StatusText.Text = "Не удалось открыть базу SQLite";
 
-            const string message = "Запустите start_exam.cmd или проверьте службу SQL Server и права доступа к базе.";
+            const string message = "Проверьте доступ к папке данных приложения в профиле Windows.";
 
             MessageBox.Show(
                 $"{StatusText.Text}. {message}\n\n{ex.Message}",

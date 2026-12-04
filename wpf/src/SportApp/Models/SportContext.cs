@@ -1,5 +1,6 @@
-using ExamInfrastructure;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using System.IO;
 
 namespace SportApp.Models;
 
@@ -16,7 +17,17 @@ public class SportContext : DbContext
             return;
         }
 
-        optionsBuilder.UseSqlServer(SqlServerConnection.ForDatabase("Sport"));
+        var dataDirectory = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "SportApp", "Demo");
+        Directory.CreateDirectory(dataDirectory);
+
+        var connectionString = new SqliteConnectionStringBuilder
+        {
+            DataSource = Path.Combine(dataDirectory, "Sport.db"),
+            ForeignKeys = true
+        };
+        optionsBuilder.UseSqlite(connectionString.ToString());
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
