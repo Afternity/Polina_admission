@@ -14,12 +14,10 @@ function Find-SqlServer {
         $instances = @($Preferred)
     } else {
         $registered = Get-Item -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server\Instance Names\SQL' -ErrorAction SilentlyContinue
-        $instances = @('.', '.\SQLEXPRESS') + @($registered.Property | Where-Object { $_ -ne 'MSSQLSERVER' } | ForEach-Object { ".\$_" })
+        $instances = @('.') + @($registered.Property | Where-Object { $_ -ne 'MSSQLSERVER' } | ForEach-Object { ".\$_" })
     }
 
-    foreach ($candidate in ($instances | Select-Object -Unique)) {
-        # Windows PowerShell 5.1 can wrap pipeline values in PSObject.
-        $instance = $candidate.ToString()
+    foreach ($instance in $instances) {
         $builder = New-Object System.Data.SqlClient.SqlConnectionStringBuilder
         $builder['Data Source'] = $instance
         $builder['Initial Catalog'] = 'master'
@@ -70,18 +68,7 @@ function Start-MicrosoftInstaller {
 
 try {
     $work = (Resolve-Path -LiteralPath $WorkDirectory).Path
-    $instance = $null
-    if (!$CheckOnly) {
-        $project = @(Get-ChildItem -LiteralPath (Join-Path $work 'wpf\src\SportApp') -Filter '*.csproj' -File)
-        if ($project.Count -ne 1) { throw 'В папке wpf\src\SportApp должен быть один WPF-проект.' }
-        $selection = Join-Path $env:LOCALAPPDATA ('ExamAdmission\' + $project[0].BaseName)
-        $selectionFile = Join-Path $selection 'server.txt'
-        if (!$Server -and (Test-Path -LiteralPath $selectionFile -PathType Leaf)) {
-            $saved = [IO.File]::ReadAllText($selectionFile).Trim()
-            if ($saved) { $instance = Find-SqlServer $saved }
-        }
-    }
-    if (!$instance) { $instance = Find-SqlServer $Server }
+    $instance = Find-SqlServer $Server
     $ssms = Find-Ssms22
 
     if ($CheckOnly) {
@@ -128,11 +115,11 @@ try {
         if (!(Find-Ssms22)) { throw 'Завершите установку SSMS 22 и повторно запустите start_exam.cmd.' }
     }
 
+    $project = @(Get-ChildItem -LiteralPath (Join-Path $work 'wpf\src\SportApp') -Filter '*.csproj' -File)
+    if ($project.Count -ne 1) { throw 'В папке wpf\src\SportApp должен быть один WPF-проект.' }
     $exe = Join-Path $work ('wpf\publish\' + $project[0].BaseName + '.exe')
     $env:ADMISSION_SQL_SERVER = $instance
-    New-Item -ItemType Directory -Path $selection -Force | Out-Null
-    [IO.File]::WriteAllText($selectionFile, $instance)
-    Write-Host "SQL Server: [$instance]. Для ExamShop.sql введите имя без скобок в SSMS и выберите проверку подлинности Windows."
+    Write-Host "SQL Server: $instance. Для ExamShop.sql используйте это же имя в SSMS и проверку подлинности Windows."
     if (Test-Path -LiteralPath $exe -PathType Leaf) {
         Start-Process -FilePath $exe -WorkingDirectory (Split-Path -Parent $exe)
         exit 0
